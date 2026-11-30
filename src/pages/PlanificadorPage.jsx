@@ -20,6 +20,7 @@ const GET_OPCIONES_VIAJE = gql`
         id
         nombre
         noches
+        periodoDisponibilidad
         precioNoche
         disponibilidad
       }
@@ -211,6 +212,7 @@ function PlanificadorPage() {
                       <span className="precio-tag">{formatCLP(hotel.precioNoche)} / noche</span>
                     </div>
                     <p><strong>Estadía sugerida:</strong> {hotel.noches} noches</p>
+                    <p><strong>Fechas disponibles:</strong> {hotel.periodoDisponibilidad}</p>
                     <p>
                       <strong>Total estimado:</strong>{' '}
                       {formatCLP(hotel.precioNoche * hotel.noches)}

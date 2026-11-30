@@ -1,4 +1,13 @@
-const BASE_URL = import.meta.env.BASE_URL;
+function getBaseUrl() {
+  try {
+    const metaEnv = new Function('return import.meta.env;')();
+    return metaEnv?.BASE_URL || '/';
+  } catch {
+    return '/';
+  }
+}
+
+const BASE_URL = getBaseUrl();
 
 export async function obtenerDestinos(signal) {
   try {
@@ -21,7 +30,9 @@ export async function obtenerDestinos(signal) {
       throw error;
     }
     if (error.message === 'Failed to fetch') {
-      throw new Error('Error de conexión de red. Verifica tu internet o el servicio simulado e intenta nuevamente.');
+      throw new Error(
+        'Error de conexión de red. Verifica tu internet o el servicio simulado e intenta nuevamente.'
+      );
     }
     throw error;
   }

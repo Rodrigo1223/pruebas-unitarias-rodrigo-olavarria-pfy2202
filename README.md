@@ -1,49 +1,86 @@
-# RutaAndina Viajes — Integración Frontend con Backend (REST y GraphQL)
+# RutaAndina Viajes — Pruebas Unitarias e Integración Frontend (Semana 6)
 
-Aplicación web desarrollada en **React** y **Vite** para una agencia de viajes, correspondiente a la actividad sumativa de la **Semana 5** (*"Integrando nuestro frontend con backend"*) de la asignatura **Desarrollo Frontend II (`PFY2202`)**.
+Aplicación web desarrollada en **React 19**, **Vite** y **React Router** para una agencia de viajes, con suite de pruebas automatizadas en **Jest 30** y **React Testing Library**, correspondiente a la actividad de la **Semana 6** de la asignatura **Desarrollo Frontend II (`PFY2202`)**.
 
-## Enlaces del proyecto
+## Información del proyecto
 
-- **Repositorio GitHub:** `https://github.com/Rodrigo1223/viajes-rodrigo-olavarria-pfy2202.git`
-- **Aplicación desplegada (GitHub Pages):** `https://rodrigo1223.github.io/viajes-rodrigo-olavarria-pfy2202/`
+- **Repositorio:** `pruebas-unitarias-rodrigo-olavarria-pfy2202`
+- **Cobertura de código actual:** `92.55% Stmts` | `81.33% Branch` | `93.54% Funcs` | `95.34% Lines` (supera el requisito mínimo del 50%)
 
 ## Descripción general
 
-La aplicación permite explorar destinos turísticos y planificar viajes consultando vuelos y hoteles disponibles mediante un entorno simulado con **Mock Service Worker (MSW)** y **Apollo Client**, combinando **API REST** y **GraphQL**.
+La aplicación permite explorar destinos turísticos y consultar opciones de vuelos y hoteles por destino, integrando flujos de **API REST** y **GraphQL** con **Apollo Client** y mocks con **Mock Service Worker (`MSW`)**.
 
-- **API REST simulada (`MSW`):** Expone los destinos disponibles con información como país, descripción y actividades populares.
-- **API GraphQL simulada (`MSW` + `Apollo Client`):** Consulta vuelos y hoteles por destino, incluyendo detalles como precios, fechas y disponibilidad.
-- **Navegación con React Router:** Permite desplazarse entre el listado de destinos y la vista de planificación por destino, gestionando rutas dinámicas y desconocidas.
+- **Catálogo de destinos (REST):** Carga destinos con país, descripción y actividades populares, con manejo de carga, error y reintento.
+- **Planificador de viaje (GraphQL + Apollo Client):** Consulta vuelos y hoteles por destino, incluyendo períodos de disponibilidad, cálculo de totales estimados de estadía en CLP, cambio de destino y manejo de errores de consulta.
+- **Navegación con React Router:** Maneja rutas principales, rutas dinámicas (`/destino/:destinoId`) y redirección ante rutas inexistentes.
 
 ## Estructura del proyecto
 
 ```text
+evidencias/
+├── 01_test_coverage.png
+└── 02_navegador_hoteles.png
 src/
 ├── components/
 │   ├── DestinoCard.jsx
-│   └── Navbar.jsx
+│   ├── DestinoCard.test.jsx
+│   ├── Navbar.jsx
+│   └── Navbar.test.jsx
 ├── mocks/
 │   ├── browser.js
 │   └── handlers.js
 ├── pages/
 │   ├── DestinosPage.jsx
-│   └── PlanificadorPage.jsx
+│   ├── DestinosPage.test.jsx
+│   ├── PlanificadorPage.jsx
+│   └── PlanificadorPage.test.jsx
 ├── services/
-│   └── destinosService.js
+│   ├── destinosService.js
+│   └── destinosService.test.js
 ├── App.css
 ├── App.jsx
+├── App.test.jsx
 ├── index.css
-└── main.jsx
-Instalación y ejecución local
-Instalar dependencias:
+├── main.jsx
+└── setupTests.js
+```
 
-Bash
+## Instalación y ejecución de pruebas
+
+1. **Instalar dependencias:**
+```bash
 npm install
-Iniciar el servidor de desarrollo:
+```
 
-Bash
+2. **Ejecutar la suite de pruebas:**
+```bash
+npm test
+```
+
+3. **Ejecutar pruebas con reporte de cobertura:**
+```bash
+npm run test:coverage
+```
+
+4. **Iniciar el servidor de desarrollo:**
+```bash
 npm run dev
-Generar la compilación de producción:
+```
 
-Bash
+5. **Generar la compilación de producción:**
+```bash
 npm run build
+```
+
+## Evidencias de Ejecución y Cobertura
+
+### 1. Ejecución de pruebas y cobertura (`npm run test:coverage`)
+Se cumple y supera el mínimo del 50% exigido en la rúbrica (`92.55% Stmts`, `93.54% Funcs`, `95.34% Lines` con 6/6 suites y 15/15 tests aprobados):
+
+![Reporte de cobertura y pruebas](evidencias/01_test_coverage.png)
+
+### 2. Verificación funcional en navegador
+Validación de la interfaz y actualización de fechas de disponibilidad en alojamientos:
+
+![Vista funcional en navegador](evidencias/02_navegador_hoteles.png)
